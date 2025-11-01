@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carbon Footprint</title>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 12px;
+      background: #ffffff;
+      width: 280px;
+    }
+    .tabs {
+      display: flex;
+      margin-bottom: 10px;
+    }
+    .tab {
+      flex: 1;
+      padding: 6px;
+      text-align: center;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab.active {
+      border-bottom: 2px solid #22c55e;
+      font-weight: bold;
+      color: #15803d;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    #footprint { font-size: 14px; color: #374151; }
+    button {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #refresh { background:#22c55e; color:white; }
+    #refresh:hover { background:#15803d; }
+    #reset { background:#ef4444; color:white; }
+    #reset:hover { background:#b91c1c; }
+    #history {
+      font-size: 13px;
+      margin-top: 8px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    #history p {
+      margin: 4px 0;
+      padding: 4px;
+      background: #f3f4f6;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tabs -->
+  <div class="tabs">
+    <div id="tab-overview" class="tab active">Overview</div>
+    <div id="tab-dashboard" class="tab">Dashboard</div>
+  </div>
+
+  <!-- Overview Section -->
+  <div id="overview" class="section active">
+    <h3 style="color:#15803d;">🌱 Carbon Footprint</h3>
+    <p id="footprint">Calculating...</p>
+    <button id="refresh">Refresh</button>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard" class="section">
+    <h3 style="color:#15803d;">📊 Your Dashboard</h3>
+    <p id="total">Total: 0 kg CO₂</p>
+    <div id="history">No history yet.</div>
+    <button id="reset">♻️ Reset</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

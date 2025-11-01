@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Carbon Footprint Calculator",
+  "version": "1.0",
+  "description": "Estimate and display the carbon footprint of products during checkout.",
+  "icons": {
+    "16": "icons/carbon-footprint.png",
+    "48": "icons/carbon-footprint.png",
+    "128": "icons/carbon-footprint.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/carbon-footprint.png",
+      "48": "icons/carbon-footprint.png",
+      "128": "icons/carbon-footprint.png"
+    }
+  },
+  "permissions": ["scripting", "activeTab", "storage"],
+  "host_permissions": [
+    "https://www.amazon.in/*",
+    "https://www.flipkart.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.in/*",
+        "https://www.flipkart.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
+
